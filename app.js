@@ -1,6 +1,6 @@
 let cur=1,step="n",unl=Number(localStorage.getItem("el_unl"))||1;
 function tab(id,b){document.querySelectorAll("main>section").forEach(s=>s.classList.add("hide"));document.getElementById(id).classList.remove("hide");document.querySelectorAll(".tbtn").forEach(x=>x.classList.remove("on"));b.classList.add("on")}
-function link(i){return i.yt?"https://youtube.com"+i.yt:i.nyu?"https://nyu.edu"+i.nyu:i.u}
+function link(i){return i.u}
 function draw(){
   document.getElementById("ptxt").textContent=`Stage ${unl} of 4 Unlocked`;
   document.getElementById("pbar").style.width=(unl*25)+"%";
