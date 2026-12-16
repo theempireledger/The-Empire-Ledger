@@ -34,3 +34,5 @@ h3{font-family:Georgia,serif;font-size:1.22rem;margin:.35rem 0}
 .back:hover{color:var(--pri)}
 .qopt{display:flex;gap:.6rem;background:var(--bg);border:1px solid var(--bdr);padding:.75rem 1rem;border-radius:8px;margin:.45rem 0;cursor:pointer}
 footer{border-top:1px solid var(--bdr);padding:2rem 1.5rem;text-align:center;color:var(--mut);font-size:.85rem}
+.field{width:100%;padding:.75rem 1rem;border:1px solid var(--bdr);border-radius:8px;background:var(--bg);font-family:inherit;font-size:.95rem;color:var(--txt);margin-bottom:.85rem}
+.field:focus{outline:none;border-color:var(--pri);background:var(--card)}
