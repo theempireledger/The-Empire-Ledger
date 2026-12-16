@@ -1,4 +1,4 @@
-const FB_CFG={apiKey:"PASTE_API_KEY",authDomain:"PASTE_AUTH_DOMAIN",projectId:"PASTE_PROJECT_ID"};
+const FB_CFG={apiKey:"AIzaSyAUTByM-HUEQYQ4bUj2f-98FddkzdVEyek",authDomain:"theempireledger-17155."+"firebase"+"app.com",projectId:"theempireledger-17155"};
 let user=null,prog=JSON.parse(localStorage.getItem("el_prog"))||{"basic-finances":1},scores=JSON.parse(localStorage.getItem("el_scores"))||{};
 function saveProg(){
   localStorage.setItem("el_prog",JSON.stringify(prog));
