@@ -49,3 +49,10 @@ h3{font-family:Georgia,serif;font-size:1.22rem;margin:.35rem 0;color:var(--green
 .field:focus{outline:none;border-color:var(--burg);background:#FFF}
 footer{background:var(--green);color:#C5BFB0;border-top:2px solid var(--gold);padding:2.2rem 1.5rem;text-align:center;font-size:.85rem;letter-spacing:.03em}
 @media(max-width:640px){.estate-hero{padding:2.2rem 1.5rem}.estate-hero h1{font-size:2rem}}
+.article h2{margin:2.2rem 0 .8rem;padding-top:1.2rem;border-top:1px solid var(--bdr);font-size:1.55rem}
+.article h3{margin:1.5rem 0 .5rem;font-size:1.18rem;color:var(--burg)}
+.exec-box{background:var(--sub);border-left:4px solid var(--gold);padding:1.25rem 1.5rem;border-radius:0 10px 10px 0;margin:1.5rem 0;font-size:.96rem}
+.data-table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.9rem}
+.data-table th{background:var(--green);color:#F4F1EA;text-align:left;padding:.75rem 1rem;font-weight:600}
+.data-table td{padding:.75rem 1rem;border-bottom:1px solid var(--bdr);background:var(--bg)}
+.read-time{font-size:.8rem;color:var(--mut);font-weight:600;margin-left:.6rem}
