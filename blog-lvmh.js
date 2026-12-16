@@ -1,0 +1,11 @@
+BLOGS.push({
+  id:"bernard-arnault-lvmh",
+  tag:"LVMH · M&A & Brand Architecture",
+  title:"Bernard Arnault: Turning a Bankrupt Textile Group into a Luxury Monopoly",
+  hook:"How acquiring Christian Dior out of insolvency created the blueprint for the world's most valuable luxury conglomerate.",
+  thumb:`<svg width="180" height="80" viewBox="0 0 180 80"><rect x="10" y="15" width="160" height="50" rx="8" fill="#2F4F4C"/><text x="90" y="45" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#FFF" letter-spacing="2">LVMH MODEL</text></svg>`,
+  svg:`<svg width="340" height="100" viewBox="0 0 340 100"><rect x="95" y="10" width="150" height="32" rx="6" fill="#2F4F4C"/><text x="170" y="30" font-size="11" text-anchor="middle" fill="#FFF">Centralized Capital & Real Estate</text><rect x="15" y="60" width="90" height="30" rx="6" fill="#E5EFEF" stroke="#2F4F4C"/><text x="60" y="79" font-size="11" text-anchor="middle">Dior</text><rect x="125" y="60" width="90" height="30" rx="6" fill="#E5EFEF" stroke="#2F4F4C"/><text x="170" y="79" font-size="11" text-anchor="middle">Louis Vuitton</text><rect x="235" y="60" width="90" height="30" rx="6" fill="#E5EFEF" stroke="#2F4F4C"/><text x="280" y="79" font-size="11" text-anchor="middle">Tiffany & Co.</text></svg>`,
+  body:["In 1984, French textile conglomerate Boussac Saint-Frères was bankrupt. Traditional financiers saw failing factories; Bernard Arnault saw a hidden crown jewel buried inside the holding structure: Christian Dior.","Investing $15 million of his family's capital alongside $80 million raised via Lazard Frères, Arnault acquired Boussac, divested the unprofitable textile mills, and retained Dior's brand and real estate.","Over the next three decades, Arnault scaled this exact operating model across 75 maisons: centralizing supply chain bargaining power, prime retail real estate, and capital allocation at the parent holding level while granting creative directors complete artistic autonomy."],
+  video:"Search YouTube / Podcasts: 'Acquired Podcast: LVMH Complete History and Strategy'",
+  refs:["1. Harvard Business School Case 9-701-032: 'LVMH Moët Hennessy Louis Vuitton'","2. LVMH Universal Registration Document (Consolidated Financial Statements & Maison Structure)"]
+});
