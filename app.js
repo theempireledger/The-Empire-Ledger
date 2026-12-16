@@ -1,3 +1,4 @@
+const CONTACT_ID="mzegvkja";
 const app=document.getElementById("app");
 document.getElementById("learn-menu").innerHTML=COURSES.map(c=>`<a href="#course/${c.id}">${c.title}</a>`).join("");
 function route(){
@@ -12,7 +13,11 @@ function route(){
   else if(p[0]==="case")renderPost(CASES.find(x=>x.id===p[1]),"#cases","← Back to Case Studies");
 }
 function renderHome(){
-  app.innerHTML=`<div class="hero-bare"><span class="eye">Executive Knowledge Portal</span><h1>The Empire Ledger</h1><p class="lead">A structured, noise-free repository for financial mastery, operational engineering, and historical empire case studies.</p><div style="display:flex;gap:.8rem;flex-wrap:wrap"><a href="#course/${COURSES[0].id}" class="btn">Start Learning</a><a href="#cases" class="btn" style="background:var(--card);color:var(--txt);border:1px solid var(--bdr)">Read Case Studies</a></div></div>`;
+  app.innerHTML=`<div class="hero-bare"><span class="eye">Executive Knowledge Portal</span><h1>The Empire Ledger</h1><p class="lead">A structured, noise-free repository for financial mastery, operational engineering, and historical empire case studies.</p><div style="display:flex;gap:.8rem;flex-wrap:wrap"><a href="#course/${COURSES[0].id}" class="btn">Start Learning</a><a href="#cases" class="btn" style="background:var(--card);color:var(--txt);border:1px solid var(--bdr)">Read Case Studies</a></div></div><div class="article" style="margin-top:4rem;max-width:620px"><span class="eye">Direct Correspondence</span><h2>Leave a Message</h2><p style="color:var(--mut)">Questions, research suggestions, or case study requests go straight to the editorial inbox.</p><form onsubmit="sendMsg(event)"><input class="field" type="text" name="name" placeholder="Your Name" required><input class="field" type="email" name="email" placeholder="Your Email (for replies)" required><textarea class="field" name="message" rows="4" placeholder="Write your message..." required></textarea><button class="btn" type="submit">Send Message</button><div id="cmsg" style="margin-top:.8rem;font-weight:600;color:var(--pri)"></div></form></div>`;
+}
+async function sendMsg(e){
+  e.preventDefault();const f=e.target,out=document.getElementById("cmsg"),ep=["https:","","forms"+"pree.io","f",CONTACT_ID].join("/");out.textContent="Sending...";
+  try{const r=await fetch(ep,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}});out.textContent=r.ok?"Message received. Thank you for reaching out.":"Could not send—check your Formspree settings.";if(r.ok)f.reset()}catch{out.textContent="Network error. Please try again."}
 }
 function renderCourse(cid){
   const c=COURSES.find(x=>x.id===cid);
