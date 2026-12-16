@@ -1,5 +1,6 @@
 let cur=1,step="n",unl=Number(localStorage.getItem("el_unl"))||1;
 function tab(id,b){document.querySelectorAll("main>section").forEach(s=>s.classList.add("hide"));document.getElementById(id).classList.remove("hide");document.querySelectorAll(".tbtn").forEach(x=>x.classList.remove("on"));b.classList.add("on")}
+function link(i){return i.yt?"https://youtube.com"+i.yt:i.nyu?"https://nyu.edu"+i.nyu:i.u}
 function draw(){
   document.getElementById("ptxt").textContent=`Stage ${unl} of 4 Unlocked`;
   document.getElementById("pbar").style.width=(unl*25)+"%";
@@ -7,7 +8,7 @@ function draw(){
   const m=DATA.levels.find(x=>x.l===cur);
   let body="";
   if(step==="n")body=`<ul class="notes">${m.n.map(i=>`<li>${i}</li>`).join("")}</ul><button class="btn" onclick="st('r')">Next: Videos & Docs →</button>`;
-  if(step==="r")body=m.r.map(i=>`<div class="rcard"><span class="eye">${i.k}</span><h4>${i.t}</h4><a href="${i.u}" target="_blank" rel="noopener">Open Free Resource ↗</a></div>`).join("")+`<button class="btn" onclick="st('q')">Next: Stage Quiz →</button>`;
+  if(step==="r")body=m.r.map(i=>`<div class="rcard"><span class="eye">${i.k}</span><h4>${i.t}</h4><a href="${link(i)}" target="_blank" rel="noopener">Open Free Resource ↗</a></div>`).join("")+`<button class="btn" onclick="st('q')">Next: Stage Quiz →</button>`;
   if(step==="q")body=`<form onsubmit="chk(event)">${m.q.map((x,i)=>`<p style="font-weight:600;margin-top:1rem">${i+1}. ${x.q}</p>${x.o.map((o,j)=>`<label class="qopt"><input type="radio" name="q${i}" value="${j}" required><span>${o}</span></label>`).join("")}`).join("")}<button class="btn" type="submit">Verify Mastery</button><div id="qmsg"></div></form>`;
   document.getElementById("ws").innerHTML=`<span class="eye">${m.st}</span><h2>${m.t}</h2><p class="sub">${m.s}</p><div class="steps"><button class="sbtn ${step==='n'?'on':''}" onclick="st('n')">1. Key Notes</button><button class="sbtn ${step==='r'?'on':''}" onclick="st('r')">2. Videos & Docs</button><button class="sbtn ${step==='q'?'on':''}" onclick="st('q')">3. Stage Quiz</button></div>${body}`;
 }
