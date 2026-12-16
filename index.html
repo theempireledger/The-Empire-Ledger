@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Empire Ledger</title>
+<style>
+:root{--bg:#F7F5F0;--card:#FFF;--sub:#EFECE6;--bdr:#E2DDD3;--txt:#262928;--mut:#5F6563;--pri:#3B5B58;--priS:#E6EFEF;--acc:#A86449;--ok:#3E7358;--okS:#E7F2EC}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.75}
+header{background:rgba(247,245,240,.95);border-bottom:1px solid var(--bdr);position:sticky;top:0;z-index:10}
+.nav{max-width:920px;margin:auto;padding:1rem 1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.brand{font-family:Georgia,serif;font-size:1.25rem;font-weight:700;display:flex;align-items:center;gap:.5rem}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.tabs{display:flex;gap:.3rem;background:var(--sub);padding:.3rem;border-radius:99px;border:1px solid var(--bdr)}
+.tbtn{background:none;border:none;color:var(--mut);padding:.4rem 1rem;border-radius:99px;cursor:pointer;font-size:.9rem;font-weight:500}
+.tbtn.on{background:var(--card);color:var(--pri);font-weight:600}
+main{max-width:920px;margin:auto;padding:2.2rem 1.5rem 4rem}
+.eye{display:inline-block;font-size:.75rem;text-transform:uppercase;letter-spacing:.09em;color:var(--pri);background:var(--priS);padding:.25rem .8rem;border-radius:99px;font-weight:600;margin-bottom:.6rem}
+h1{font-family:Georgia,serif;font-size:2rem;margin-bottom:.5rem}
+.sub{color:var(--mut);max-width:60ch;margin-bottom:1.8rem}
+.prog{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:.9rem 1.2rem;margin-bottom:1.8rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.bar{flex:1;min-width:180px;height:8px;background:var(--sub);border-radius:99px;overflow:hidden}
+.fill{height:100%;background:var(--pri);transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.9rem;margin-bottom:2rem}
+.lvl{background:var(--card);border:1.5px solid var(--bdr);border-radius:10px;padding:1.1rem;cursor:pointer}
+.lvl.on{border-color:var(--pri);background:var(--priS)}
+.lvl.lk{background:var(--sub);opacity:.6;cursor:not-allowed}
+.ltop{display:flex;justify-content:space-between;font-size:.75rem;font-weight:600;text-transform:uppercase;color:var(--pri);margin-bottom:.3rem}
+.box{background:var(--card);border:1px solid var(--bdr);border-radius:16px;padding:2rem}
+.steps{display:flex;gap:.5rem;border-bottom:1px solid var(--bdr);padding-bottom:1rem;margin:1.5rem 0;flex-wrap:wrap}
+.sbtn{background:var(--bg);border:1px solid var(--bdr);color:var(--mut);padding:.5rem 1rem;border-radius:8px;cursor:pointer;font-weight:500}
+.sbtn.on{background:var(--priS);border-color:var(--pri);color:var(--pri);font-weight:600}
+.notes{list-style:none;max-width:64ch}
+.notes li{background:var(--bg);border-left:3px solid var(--pri);padding:.9rem 1.1rem;border-radius:0 8px 8px 0;margin-bottom:.8rem}
+.rcard{background:var(--bg);border:1px solid var(--bdr);border-radius:10px;padding:1.2rem;margin-bottom:.9rem}
+.rcard a{color:var(--pri);font-weight:600;text-decoration:none;display:inline-block;margin-top:.4rem}
+.qopt{display:flex;gap:.6rem;background:var(--bg);border:1px solid var(--bdr);padding:.8rem 1rem;border-radius:8px;margin:.5rem 0;cursor:pointer}
+.btn{background:var(--pri);color:#fff;border:none;padding:.7rem 1.4rem;border-radius:8px;font-weight:600;cursor:pointer;margin-top:1rem}
+.msg{margin-top:1rem;padding:.9rem;border-radius:8px;font-weight:500}
+.ok{background:var(--okS);color:var(--ok)}
+.no{background:#F6EBE6;color:var(--acc)}
+.ecard{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:1.6rem;margin-bottom:1.2rem}
+.ecard h3{font-family:Georgia,serif;margin:.3rem 0 .6rem}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="brand"><span class="dot"></span>The Empire Ledger</div>
+  <div class="tabs">
+    <button class="tbtn on" onclick="tab('ac',this)">Academy</button>
+    <button class="tbtn" onclick="tab('mg',this)">Mogul Playbooks</button>
+    <button class="tbtn" onclick="tab('bl',this)">The Chronicle</button>
+  </div>
+</div></header>
+<main>
+  <section id="ac">
+    <span class="eye">Step-by-Step Curriculum</span>
+    <h1>From Foundations to Empire</h1>
+    <p class="sub">Calm, structured mastery. Focus on one step at a time and pass each short check-in to unlock the next stage.</p>
+    <div class="prog"><strong id="ptxt">Stage 1 of 4 Unlocked</strong><div class="bar"><div class="fill" id="pbar" style="width:25%"></div></div></div>
+    <div class="grid" id="lvls"></div>
+    <div class="box" id="ws"></div>
+  </section>
+  <section id="mg" class="hide">
+    <span class="eye">Mental Models</span><h1>Mogul Playbooks</h1>
+    <p class="sub">Operating principles distilled from history's most enduring empire builders.</p>
+    <div id="mgrid"></div>
+  </section>
+  <section id="bl" class="hide">
+    <span class="eye">Case Studies</span><h1>The Chronicle</h1>
+    <p class="sub">How founders turned small beginnings into cash-flowing empires.</p>
+    <div id="bgrid"></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
