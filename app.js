@@ -24,12 +24,12 @@ function renderHome() {
       <h1>The Empire Ledger</h1>
       <p class="lead">An architectural study dedicated to financial fluency, industrial systems engineering, and enduring enterprise.</p>
       <div style="display:flex;gap:.9rem;flex-wrap:wrap">
-        <a href="#course/${defC.id}" class="btn btn-gold">Enter 100-Module Curriculum</a>
+        <a href="#course/${defC.id}" class="btn btn-gold">Enter the Curriculum</a>
         <a href="#account" class="btn btn-outline">${acctTxt}</a>
       </div>
     </div>
     <div class="pillars">
-      <a href="#course/${defC.id}" class="pillar"><span class="eye">I · Curriculum</span><h3>100-Module Ladder</h3><p style="color:var(--mut);font-size:.93rem">Sequential modules locked by mastery quizzes from foundations to sovereign M&A.</p></a>
+      <a href="#course/${defC.id}" class="pillar"><span class="eye">I · Curriculum</span><h3>Structured Mastery</h3><p style="color:var(--mut);font-size:.93rem">Sequential modules locked by mastery quizzes from foundations to sovereign M&A.</p></a>
       <a href="#blogs" class="pillar"><span class="eye">II · Chronicles</span><h3>Founder Playbooks</h3><p style="color:var(--mut);font-size:.93rem">How category-defining builders turned narrow wedges into global monopolies.</p></a>
       <a href="#cases" class="pillar"><span class="eye">III · Research</span><h3>Systems × Finance</h3><p style="color:var(--mut);font-size:.93rem">Detailed engineering and financial analyses uniting quality control with ROIC.</p></a>
     </div>
@@ -45,6 +45,7 @@ function renderHome() {
       </form>
     </div>`;
 }
+
 async function sendMsg(e) {
   e.preventDefault();
   const f = e.target, out = document.getElementById("cmsg"), ep = ["https:", "", "forms" + "pree.io", "f", CONTACT_ID].join("/");
