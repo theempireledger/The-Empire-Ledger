@@ -1,4 +1,4 @@
-window.FB_CFG={apiKey:"AIzaSyAUTByM-HUEQYQ4bUj2f-98FddkzdVEyek",authDomain:"theempireledger-17155."+"firebase"+"app.com",projectId:"theempireledger-17155"};
+window.FB_CFG={apiKey:"AIzaSyAUTBYm-HUEQYQ4bUj2f-98FddkzdVEyek",authDomain:"theempireledger-17155."+"firebase"+"app.com",projectId:"theempireledger-17155"};
 window.user=null;
 window.prog=JSON.parse(localStorage.getItem("el_prog"))||{"basic-finances":1};
 window.scores=JSON.parse(localStorage.getItem("el_scores"))||{};
