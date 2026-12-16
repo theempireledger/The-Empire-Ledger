@@ -112,7 +112,24 @@ function renderGrid(eye, t, s, items, p) {
 }
 
 function renderPost(it, bu, bt) {
-  app.innerHTML = `<a href="${bu}" class="back">${bt}</a><div class="article"><span class="eye">${it.tag}</span><h1>${it.title}</h1><p class="lead">${it.hook}</p><div class="diagram">${it.svg}</div>${it.body.map(p => `<p>${p}</p>`).join("")}<div class="ref-box"><strong>Media:</strong> ${it.video}</div><div class="ref-box"><strong>References:</strong><br>${it.refs.join("<br>")}</div></div>`;
+  const secs = it.sections ? it.sections.map(s => `
+    <h2>${s.heading}</h2>
+    ${s.callout ? `<div class="exec-box"><strong>Executive Takeaway:</strong> ${s.callout}</div>` : ""}
+    ${s.paragraphs.map(p => `<p>${p}</p>`).join("")}
+    ${s.table ? `<table class="data-table"><thead><tr>${s.table.headers.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${s.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}
+    ${s.svg ? `<div class="diagram">${s.svg}</div>` : ""}
+  `).join("") : it.body.map(p => `<p>${p}</p>`).join("");
+
+  app.innerHTML = `<a href="${bu}" class="back">${bt}</a>
+    <div class="article">
+      <span class="eye">${it.tag}</span><span class="read-time">${it.readTime || "15+ Min Deep Dive"}</span>
+      <h1>${it.title}</h1>
+      <p class="lead">${it.hook}</p>
+      <div class="diagram">${it.svg}</div>
+      ${secs}
+      ${it.video ? `<div class="ref-box"><strong>Featured Documentary / Lecture:</strong> ${it.video}</div>` : ""}
+      <div class="ref-box"><strong>Academic & Primary Research References:</strong><br>${it.refs.join("<br>")}</div>
+    </div>`;
 }
 
 window.addEventListener("hashchange", route);
