@@ -14,6 +14,8 @@ function route() {
   else if (p[0] === "cases") renderGrid("Case Studies", "Industrial Engineering × Corporate Finance", "Research uniting quality systems with ROIC.", CASES, "case");
   else if (p[0] === "case") renderPost(CASES.find(x => x.id === p[1]), "#cases", "← Back to Case Studies");
   else if (p[0] === "account") renderAccount();
+  else if (p[0] === "terms" || p[0] === "privacy") renderLegal(p[0]);
+  
 }
 
 function renderHome() {
@@ -131,6 +133,9 @@ function renderPost(it, bu, bt) {
       <div class="ref-box"><strong>Academic & Primary Research References:</strong><br>${it.refs.join("<br>")}</div>
     </div>`;
 }
-
+function renderLegal(key) {
+  const doc = window.LEGAL[key];
+  app.innerHTML = `<a href="#home" class="back">← Return to Entrance</a><div class="article"><span class="eye">${doc.tag}</span><h1>${doc.title}</h1><p class="lead">${doc.updated}</p>${doc.sections.map(s => `<h2>${s.h}</h2><p>${s.p}</p>`).join("")}</div>`;
+}
 window.addEventListener("hashchange", route);
 route();
