@@ -23,7 +23,26 @@
     </div>
   </header>
   <main id="app"></main>
-  <footer>The Empire Ledger · Independent Research, Systems & Capital Allocation</footer>
+    <footer>
+    The Empire Ledger · Independent Research, Systems & Capital Allocation · 
+    <a href="#terms" style="color:var(--gold);text-decoration:none;margin:0 .4rem">Terms & Conditions</a> · 
+    <a href="#privacy" style="color:var(--gold);text-decoration:none;margin-left:.4rem">Privacy Policy</a>
+  </footer>
+  <script>
+    window.COURSES=[];window.BLOGS=[];window.CASES=[];
+    window.onerror=function(m,s){
+      const el=document.getElementById("app");
+      if(el&&!el.innerHTML)el.innerHTML=`<div class="article"><h2>File Notice</h2><p>Check <strong>${(s||"").split("/").pop()}</strong>: ${m}</p></div>`;
+    };
+  </script>
+  <script src="course-finance.js?v=10"></script>
+  <script src="blog-lvmh.js?v=10"></script>
+  <script src="case-tps-finance.js?v=10"></script>
+  <script src="auth-db.js?v=10"></script>
+  <script src="legal.js?v=10"></script>
+  <script src="app.js?v=10"></script>
+</body>
+</html>
   <script>
     window.COURSES=[];window.BLOGS=[];window.CASES=[];
     window.onerror=function(m,s){
